@@ -6,7 +6,7 @@ import { experience, profile, projects, skillGroups } from './portfolio';
 const sections = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Work' },
-  { id: 'skills', label: 'Stack' },
+  { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -234,7 +234,7 @@ export default function App() {
 
         <section id="skills" className="section" aria-labelledby="skills-title">
           <div className="section-heading">
-            <h2 id="skills-title">Technical stack</h2>
+            <h2 id="skills-title">Technical skills</h2>
           </div>
           <div className="stack-grid">
             {skillGroups.map(({ name, icon: StackIcon, items }) => (

@@ -236,7 +236,7 @@ h2 { font-size: clamp(2.15rem, 4vw, 3.65rem); text-wrap: balance; }
 .about-copy p + p { margin-top: .15rem; }
 .about-copy a { margin-top: .85rem; color: var(--accent); }
 
-.stack-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+.stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
 .stack-card { padding: clamp(1rem, 2vw, 1.45rem); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .stack-card > svg { box-sizing: content-box; padding: .6rem; border-radius: 10px; background: var(--accent-tint); color: var(--accent); }
 .stack-card h3 { margin-block: .8rem .9rem; font-size: 1.1rem; }

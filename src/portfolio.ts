@@ -1,4 +1,4 @@
-import { Cloud, Code2, Database, Server } from 'lucide-react';
+import { Cloud, Code2, Database, Layers, Server, Wrench } from 'lucide-react';
 
 export const profile = {
   name: 'Ngo Quang Phuc',
@@ -57,8 +57,34 @@ export const projects = [
 ];
 
 export const skillGroups = [
-  { name: 'Frontend', icon: Code2, items: ['TypeScript', 'React', 'Next.js', 'TanStack Query', 'Zustand', 'React Hook Form', 'Tailwind CSS'] },
-  { name: 'Backend & real-time', icon: Server, items: ['Node.js', 'Express', 'REST APIs', 'Socket.IO', 'Zod'] },
-  { name: 'Data & storage', icon: Database, items: ['MySQL', 'MongoDB', 'Redis'] },
-  { name: 'Tooling', icon: Cloud, items: ['Git', 'Docker Compose', 'GitHub Actions', 'Jenkins'] },
+  {
+    name: 'Frontend',
+    icon: Code2,
+    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'React Native', 'shadcn/ui', 'Ant Design', 'Framer Motion'],
+  },
+  {
+    name: 'State & forms',
+    icon: Layers,
+    items: ['TanStack Query', 'Zustand', 'Redux Toolkit', 'React Hook Form', 'Zod', 'Axios'],
+  },
+  {
+    name: 'Backend & real-time',
+    icon: Server,
+    items: ['Node.js', 'Express', 'REST APIs', 'Socket.IO', 'WebRTC', 'JWT', 'Google Auth', 'Firebase'],
+  },
+  {
+    name: 'Databases & storage',
+    icon: Database,
+    items: ['MongoDB', 'MySQL', 'PostgreSQL', 'Redis', 'Firestore', 'Prisma', 'Cloudinary'],
+  },
+  {
+    name: 'Cloud & CI/CD',
+    icon: Cloud,
+    items: ['Docker', 'Docker Compose', 'GitHub Actions', 'Jenkins', 'Google Cloud', 'Vercel', 'Netlify'],
+  },
+  {
+    name: 'Development tools',
+    icon: Wrench,
+    items: ['Git', 'GitHub', 'npm', 'Vite', 'Postman', 'Swagger UI', 'Figma', 'VS Code', 'Android Studio', 'YAML', 'JSON', 'Markdown', 'FreeMarker'],
+  },
 ];
