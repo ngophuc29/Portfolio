@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Mail, Menu, Moon, Phone, Sun, X } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, LoaderCircle, Mail, Menu, Moon, Phone, Sun, X } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { experience, profile, projects, skillGroups } from './portfolio';
 
@@ -78,7 +78,8 @@ function ContactForm() {
         <textarea name="message" rows={4} placeholder="Tell me a little about what you have in mind." required />
       </label>
       <button type="submit" className="button button-primary" disabled={isSubmitting}>
-        {isSubmitting ? 'Sending…' : 'Send message'} <ArrowRight size={17} aria-hidden="true" />
+        {isSubmitting ? 'Sending…' : 'Send message'}
+        {isSubmitting ? <LoaderCircle className="submit-spinner" size={17} aria-hidden="true" /> : <ArrowRight size={17} aria-hidden="true" />}
       </button>
       <div className="form-status" role="status">
         {status && <p className={status.type}>{status.message}</p>}
@@ -90,6 +91,23 @@ function ContactForm() {
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!mainRef.current || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: '0px 0px 48px 0px' });
+
+    mainRef.current.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
 
   function toggleTheme() {
     const nextTheme = !isDark;
@@ -121,7 +139,7 @@ export default function App() {
             ))}
           </div>
           <div className="nav-actions">
-            <button type="button" className="icon-button" onClick={toggleTheme} aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>
+            <button type="button" className="icon-button theme-toggle" onClick={toggleTheme} aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>
               {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
             </button>
             <a className="button button-secondary nav-resume" href={profile.resume} {...external}>
@@ -142,7 +160,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main id="main" className="container">
+      <main id="main" className="container" ref={mainRef}>
         <section id="home" className="hero" aria-labelledby="hero-title">
           <div className="hero-content">
             <p className="eyebrow">Full-stack software engineer</p>
@@ -158,25 +176,27 @@ export default function App() {
             </div>
           </div>
           <figure className="portrait">
-            <img
-              src="/portrait-480.webp"
-              srcSet="/portrait-480.webp 480w, /portrait-800.webp 800w"
-              sizes="(max-width: 376px) calc(100vw - 36px), (max-width: 720px) 340px, 356px"
-              alt={profile.name}
-              width={480}
-              height={360}
-              fetchPriority="high"
-            />
+            <div className="portrait-frame">
+              <img
+                src="/portrait-480.webp"
+                srcSet="/portrait-480.webp 480w, /portrait-800.webp 800w"
+                sizes="(max-width: 376px) calc(100vw - 36px), (max-width: 720px) 340px, 356px"
+                alt={profile.name}
+                width={480}
+                height={360}
+                fetchPriority="high"
+              />
+            </div>
             <figcaption>{profile.location}</figcaption>
           </figure>
         </section>
 
         <section id="experience" className="section" aria-labelledby="experience-title">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <h2 id="experience-title">Experience</h2>
           </div>
           <article className="experience">
-            <div className="experience-meta">
+            <div className="experience-meta" data-reveal>
               <h3>{experience.company}</h3>
               <p className="experience-role">{experience.role}</p>
               <p>{experience.dates}</p>
@@ -184,20 +204,20 @@ export default function App() {
             </div>
             <ul className="experience-work">
               {experience.contributions.map(({ title, detail }) => (
-                <li key={title}><h4>{title}</h4><p>{detail}</p></li>
+                <li key={title} data-reveal><h4>{title}</h4><p>{detail}</p></li>
               ))}
             </ul>
           </article>
         </section>
 
         <section id="projects" className="section" aria-labelledby="work-title">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <h2 id="work-title">Selected projects</h2>
             <a className="text-link section-link" href={profile.github} {...external}>More on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
           <div className="project-grid">
             {projects.map(({ id, name, category, summary, detail, technologies, preview, code, demo }) => (
-              <article className={`project-card${preview ? ' project-card--featured' : ''}`} key={id}>
+              <article className={`project-card${preview ? ' project-card--featured' : ''}`} key={id} data-reveal>
                 {preview && (
                   <a className="project-image" href={demo} aria-label={`Open ${name} demo`} {...external}>
                     <img {...preview} loading="lazy" decoding="async" />
@@ -221,7 +241,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="about" className="section about" aria-labelledby="about-title">
+        <section id="about" className="section about" aria-labelledby="about-title" data-reveal>
           <div>
             <h2 id="about-title">Education</h2>
           </div>
@@ -233,12 +253,12 @@ export default function App() {
         </section>
 
         <section id="skills" className="section" aria-labelledby="skills-title">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <h2 id="skills-title">Technical skills</h2>
           </div>
           <div className="stack-grid">
             {skillGroups.map(({ name, icon: StackIcon, items }) => (
-              <article className="stack-card" key={name}>
+              <article className="stack-card" key={name} data-reveal>
                 <StackIcon size={22} aria-hidden="true" />
                 <h3>{name}</h3>
                 <ul className="tags">{items.map((item) => <li key={item}>{item}</li>)}</ul>
@@ -248,7 +268,7 @@ export default function App() {
         </section>
 
         <section id="contact" className="section" aria-labelledby="contact-title">
-          <div className="contact-panel">
+          <div className="contact-panel" data-reveal>
             <div>
               <h2 id="contact-title">Contact</h2>
               <p className="contact-intro">I’m interested in full-stack roles with hands-on frontend work.</p>
