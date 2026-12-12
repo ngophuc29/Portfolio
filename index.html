@@ -1,44 +1,26 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <script>
-    if (localStorage.theme === 'light') {
-      document.documentElement.classList.remove('dark');
-    } else {
-      document.documentElement.classList.add('dark');
-    }
-  </script>
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Primary Meta Tags -->
-  <title>Ngo Quang Phuc | Fullstack Developer</title>
-  <meta name="title" content="Ngo Quang Phuc | Fullstack Developer" />
-  <meta name="description" content="I build robust backend systems, scalable UIs, and high-performance end-to-end applications." />
-
-  <!-- Open Graph / Facebook / Zalo / LinkedIn -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://portfoliocuaphuc.netlify.app/" />
-  <meta property="og:title" content="Ngo Quang Phuc | Fullstack Developer" />
-  <meta property="og:description"
-    content="Fullstack Developer with hands-on experience in Node.js, Express, databases, React, and Next.js, building scalable client-server applications." />
-  <!-- Link ảnh Pinterest -->
-  <meta property="og:image" content="https://i.pinimg.com/736x/24/68/a1/2468a19e048308eabf19eabc4a2ce7a7.jpg" />
-
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://portfoliocuaphuc.netlify.app/" />
-  <meta property="twitter:title" content="Ngo Quang Phuc | Fullstack Developer" />
-  <meta property="twitter:description" content="Fullstack Developer with hands-on experience in Node.js, Express, databases, React, and Next.js." />
-  <meta property="twitter:image" content="https://i.pinimg.com/736x/24/68/a1/2468a19e048308eabf19eabc4a2ce7a7.jpg" />
-
-</head>
-
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
+      } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Ngo Quang Phuc | Full-stack Software Engineer</title>
+    <meta name="description" content="Ngo Quang Phuc is a full-stack software engineer working with React, Next.js, TypeScript, and Node.js. See his experience at Digitech Solutions and selected projects." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://portfoliocuaphuc.netlify.app/" />
+    <meta property="og:title" content="Ngo Quang Phuc | Full-stack Software Engineer" />
+    <meta property="og:description" content="Experience at Digitech Solutions and selected projects in travel booking, real-time messaging, and e-commerce." />
+    <meta property="og:image" content="https://portfoliocuaphuc.netlify.app/avatardeptrai.jpg" />
+    <meta property="og:image:alt" content="Portrait of Ngo Quang Phuc" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

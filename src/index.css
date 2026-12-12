@@ -1,0 +1,58 @@
+@tailwind base;
+
+:root {
+  color-scheme: light;
+  --background: #f8f8f3;
+  --surface: #fff;
+  --surface-raised: #eeefe9;
+  --text: #181a23;
+  --muted: #555b6c;
+  --line: #dcded8;
+  --accent: #2844d8;
+  --accent-tint: #e5e9ff;
+  --primary: #2643df;
+  --primary-hover: #1e33b1;
+  --on-primary: #fff;
+  --error: #a62629;
+  --display: "Arial", "Segoe UI", sans-serif;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: #13151e;
+  --surface: #1a1d29;
+  --surface-raised: #202432;
+  --text: #f6f6fc;
+  --muted: #b8bfd0;
+  --line: #34394a;
+  --accent: #aebaff;
+  --accent-tint: #252d53;
+  --primary: #a9b6ff;
+  --primary-hover: #c4cdff;
+  --on-primary: #101632;
+  --error: #ffacaa;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+a, button { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+::selection { background: var(--primary); color: var(--on-primary); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; }
+}
